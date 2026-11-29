@@ -1,0 +1,26 @@
+---
+apiVersion: v2
+appVersion: "rolling"
+version: 0.2.0
+name: aiostreams
+description: Combine and customize Stremio addons and streams
+type: application
+home: "https://github.com/raefon/kdlhost-charts/tree/main/charts/aiostreams"
+deprecated: false
+dependencies:
+  - name: common
+    version: ~0.3.0
+    repository: https://raefon.github.io/kdlhost-charts/
+keywords:
+  - aiostreams
+  - stremio
+sources:
+  - https://github.com/Viren070/AIOStreams
+maintainers:
+  - name: raefon
+    email: raefon@users.noreply.github.com
+annotations:
+  artifacthub.io/changes: |
+    - Initial release
+  artifacthub.io/images: |
+    - ghcr.io/raefon/aiostreams:rolling

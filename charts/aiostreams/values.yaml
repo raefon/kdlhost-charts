@@ -1,0 +1,43 @@
+---
+# Default values for the AIOStreams chart.
+image:
+  repository: ghcr.io/raefon/aiostreams
+  pullPolicy: Always
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: ""
+
+env:
+  TZ: "America/Los_Angeles"
+  # Set this to the externally reachable URL for this instance.
+  BASE_URL: ""
+
+# AIOStreams requires SECRET_KEY (64-character hex string). Supply it with an
+# existing Kubernetes Secret through envFrom; see README.md.
+envFrom: []
+# - secretRef:
+#     name: aiostreams-secrets
+
+service:
+  main:
+    ports:
+      http:
+        port: 3000
+
+ingress:
+  main:
+    enabled: false
+    hosts:
+      - host: "cluster.local"
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []
+
+persistence:
+  data:
+    enabled: true
+    type: pvc
+    mountPath: /app/data
+    accessMode: ReadWriteOnce
+    size: 1Gi
+    retain: false
